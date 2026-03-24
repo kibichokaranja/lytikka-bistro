@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="LYTIKKA BISTRO — Private chef meals & weekly meal prep. Crafting memories to savour. Order on WhatsApp." />
+  <title>LYTIKKA BISTRO | Weekly Meal Prep & Private Chef Meals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=27" />
+</head>
+<body>
+  <div class="landing-overlay" id="landingOverlay" role="dialog" aria-modal="true" aria-label="Welcome to LYTIKKA Bistro">
+    <div class="landing-bg"></div>
+    <div class="landing-content">
+      <h1 class="landing-brand" aria-label="LYTIKKA Bistro">
+        <span class="landing-brand-line"><span class="letter">L</span><span class="letter">Y</span><span class="letter">T</span><span class="letter">I</span><span class="letter">K</span><span class="letter">K</span><span class="letter">A</span></span>
+        <span class="landing-brand-line landing-brand-line--sub"><span class="letter">B</span><span class="letter">I</span><span class="letter">S</span><span class="letter">T</span><span class="letter">R</span><span class="letter">O</span></span>
+      </h1>
+      <p class="landing-tagline">Crafting memories to savour</p>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#menu">Skip to menu</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="logo-word" aria-label="LYTIKKA Bistro home"><span class="brand-lockup-part">LYTIKKA</span><span class="brand-lockup-part">BISTRO</span></a>
+      <nav class="nav-main" aria-label="Primary">
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#how">How it works</a>
+        <a href="menu.html">Menu</a>
+        <a href="#ai-helper">Menu helper</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-whatsapp btn-header" href="https://wa.me/254728455613?text=Hi%20LYTIKKA%20BISTRO%21%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" hidden>
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#how">How it works</a>
+      <a href="menu.html">Menu</a>
+      <a href="#ai-helper">Menu helper</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://wa.me/254728455613?text=Hi%20LYTIKKA%20BISTRO%21%20" target="_blank" rel="noopener">WhatsApp 0728 455 613</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+      <div class="hero-content">
+        <p class="hero-eyebrow glow-text">Private chef meals · Weekly meal prep</p>
+        <h1 class="hero-title">
+          <span class="hero-brand-lockup"><span class="brand-lockup-part">LYTIKKA</span><span class="brand-lockup-part">BISTRO</span></span>
+          <span class="hero-tagline">Crafting memories <span class="tagline-em">to savour</span></span>
+        </h1>
+        <p class="hero-lead">Private chef meals so you do not have to cook every day. Save money compared to daily takeout and stay consistent with healthier meals. Order one meal or choose a weekly meal prep for breakfast lunch or dinner. Select the days you want and the meals you want. Perfect for kids school meals, small family and friends events and dinners, muscle gain, weight loss, and special diets.</p>
+        <p class="hero-rule">Weekly meal prep orders: place at least 3 days before your first delivery day. One-time meal orders are available for same-day delivery.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-bounce" href="#order">Build your order</a>
+          <a class="btn btn-ghost" href="menu.html">View menu</a>
+        </div>
+        <p class="hero-note">Enquiries &amp; orders: <strong>0728 455 613</strong></p>
+      </div>
+      <div class="hero-slider-wrap">
+        <div class="slider" data-slider aria-label="Featured dishes">
+          <div class="slider-track">
+            <figure class="slide active">
+              <img src="https://images.unsplash.com/photo-1567529855370-57ecd066454c?w=900&q=80" alt="Pulled pork style sandwich on bread with barbecue sauce" width="900" height="600" loading="eager" fetchpriority="high" decoding="async" />
+              <figcaption>Sandwiches — hearty, saucy, stacked</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=900&q=80" alt="Loaded beef burger with cheese, bacon, and fresh toppings" width="900" height="600" loading="lazy" decoding="async" />
+              <figcaption>Burgers — classic builds</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="https://images.unsplash.com/photo-1608039755401-742074f0548d?w=900&q=80" alt="Glazed wings and drumsticks platter" width="900" height="600" loading="lazy" decoding="async" />
+              <figcaption>Wings &amp; drumsticks — glazed and crispy</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=900&q=80" alt="Chicken rice bowl with vegetables" width="900" height="600" loading="lazy" />
+              <figcaption>Rice bowls — teriyaki comfort</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=900&q=80" alt="Pasta with creamy sauce and chicken" width="900" height="600" loading="lazy" />
+              <figcaption>Creamy pasta — comfort on demand</figcaption>
+            </figure>
+            <figure class="slide slide--slush">
+              <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=900&q=80" alt="Pink strawberry shake in a clear glass with a straw" width="900" height="600" loading="lazy" decoding="async" />
+              <figcaption>Slushies — frosty blended ice, bold fruit flavors</figcaption>
+            </figure>
+          </div>
+          <button type="button" class="slider-btn prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="slider-btn next" aria-label="Next photo">›</button>
+          <div class="slider-dots" role="tablist" aria-label="Slide indicators"></div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="section section-order" id="order">
+      <div class="container">
+        <h2 class="section-title">Order on the website</h2>
+        <p class="section-intro">Build your order here, then send the complete summary to WhatsApp for confirmation.</p>
+        <p class="order-first-time glow-text">First-time customers: 10% off your first order — mention it when you order via WhatsApp.</p>
+
+        <div class="order-card hover-lift">
+          <div class="order-top">
+            <div class="order-type" role="group" aria-label="Order type">
+              <label class="pill">
+                <input type="radio" name="orderType" value="single" checked />
+                <span>One meal order</span>
+              </label>
+              <label class="pill">
+                <input type="radio" name="orderType" value="weekly" />
+                <span>Weekly meal prep</span>
+              </label>
+            </div>
+
+            <div class="order-meta">
+              <label class="field">
+                <span>Your name <span class="req" aria-hidden="true">*</span></span>
+                <input id="orderName" type="text" placeholder="Enter your name" autocomplete="name" required />
+                <small class="field-error" id="orderNameError" aria-live="polite"></small>
+              </label>
+              <label class="field" id="deliveryStartField">
+                <span>Delivery start day <span class="req" aria-hidden="true">*</span></span>
+                <input id="orderStart" type="date" required />
+                <small class="field-error" id="orderStartError" aria-live="polite"></small>
+              </label>
+              <p class="delivery-eta one-time-eta" id="oneTimeEta" hidden>
+                Same-day delivery for one-time orders. Estimated delivery time is confirmed by the chef and dispatch team after your order is received.
+              </p>
+            </div>
+            <div class="delivery-helper" aria-live="polite">
+              <label class="field">
+                <span>Delivery area <span class="req" aria-hidden="true">*</span></span>
+                <input id="deliveryArea" type="text" placeholder="e.g. estate, street, landmark — we confirm on WhatsApp" autocomplete="street-address" required />
+                <small class="field-error" id="deliveryAreaError" aria-live="polite"></small>
+              </label>
+              <p class="delivery-eta" id="deliveryEta">Estimated delivery window: shared on WhatsApp after we confirm your location.</p>
+            </div>
+          </div>
+
+          <div class="order-body">
+            <div class="order-panel" data-panel="single">
+              <div class="row">
+                <label class="field grow">
+                  <span>Choose item</span>
+                  <select id="singleItem"></select>
+                </label>
+                <label class="field qty">
+                  <span>Quantity</span>
+                  <input id="singleQty" type="number" min="1" value="1" />
+                </label>
+                <button type="button" class="btn btn-primary" id="addSingle">Add</button>
+              </div>
+            </div>
+
+            <div class="order-panel" data-panel="weekly" hidden>
+              <div class="meal-prep-intro">
+                <p class="meal-prep-lead"><strong>7-day meal prep plan — KES 4,000</strong> <span class="meal-prep-per">per plan</span></p>
+                <p class="order-hint">Chef-crafted Kenyan + bistro meals for breakfast, lunch, and dinner.</p>
+                <ul class="meal-prep-perks">
+                  <li>Feeds 3–4 people</li>
+                  <li>Works with your ingredients, with the option to purchase ingredients</li>
+                  <li>Complimentary sauces and 2 slushies</li>
+                </ul>
+                <div class="fixed-week-menu" aria-label="Weekly fixed meal plan">
+                  <p class="fixed-week-title"><strong>Weekly fixed menu (Breakfast | Lunch | Dinner)</strong></p>
+                  <button type="button" class="fixed-week-toggle" aria-expanded="false">View 7-day menu</button>
+                  <div class="fixed-week-body">
+                    <ul class="fixed-week-list">
+                      <li><strong>Mon:</strong> Sweet potato + eggs | Beef stew + mash | Teriyaki rice bowl</li>
+                      <li><strong>Tue:</strong> Omelette muffins | Grilled pork + ugali | Lentil curry + rice</li>
+                      <li><strong>Wed:</strong> Coconut oats | Chicken Alfredo | Maple BBQ wings</li>
+                      <li><strong>Thu:</strong> Nduma + eggs | Lentil curry + rice | Nyama choma + sukuma</li>
+                      <li><strong>Fri:</strong> Chapati chicken roll | Nyama choma + kachumbari | Garlic beef + chapati</li>
+                      <li><strong>Sat:</strong> Mandazi + chai | Bacon egg fried rice | Korean honey drumsticks</li>
+                      <li><strong>Sun:</strong> Millet porridge | Teriyaki rice bowl | Creamy pasta bake</li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="order-hint">How to order: choose setup mode, select your days/plan, set portions, then send your full order on WhatsApp.</p>
+              </div>
+              <div class="row meal-prep-mode-row">
+                <label class="field grow">
+                  <span>Weekly setup mode</span>
+                  <select id="weeklySetupMode">
+                    <option value="fixed">Fixed plan (current)</option>
+                    <option value="custom">Custom days + meals</option>
+                  </select>
+                </label>
+              </div>
+              <div id="weeklyFixedBlock">
+                <p class="order-hint">Fixed plan meals stay constant. Select only the days you want.</p>
+                <div id="fixedPlanDays" class="fixed-plan-days" aria-label="Select days for fixed weekly plan"></div>
+              </div>
+              <div id="weeklyCustomBlock" hidden>
+                <p class="order-hint">Select your days, then choose one, two, or three meals for each selected day.</p>
+                <div class="custom-presets">
+                  <button type="button" class="btn btn-ghost" id="presetCustom1x7">1 meal x 7 days</button>
+                  <button type="button" class="btn btn-ghost" id="presetCustom2x3">2 meals x 3 days</button>
+                  <button type="button" class="btn btn-ghost" id="presetCustomClear">Clear</button>
+                </div>
+                <div id="customWeekRows" class="custom-week-rows"></div>
+              </div>
+              <div class="row meal-prep-picker">
+                <label class="field qty">
+                  <span>Portions / quantity</span>
+                  <input id="mealPrepQty" type="number" min="1" value="1" />
+                </label>
+                <button type="button" class="btn btn-primary" id="addWeekly">Add</button>
+              </div>
+              <p class="order-hint muted">Nutrition and ingredients are approximate; we confirm details when you message.</p>
+            </div>
+
+            <label class="field">
+              <span>Notes</span>
+              <textarea id="orderNotes" rows="3" placeholder="Allergies, spice level, delivery location, preferred time"></textarea>
+            </label>
+
+            <div class="order-summary">
+              <div class="order-summary-head">
+                <h3>Your order summary</h3>
+                <button type="button" class="btn btn-ghost" id="clearOrder">Clear</button>
+              </div>
+              <div id="orderLines" class="order-lines" aria-live="polite"></div>
+            </div>
+
+            <div class="order-actions">
+              <a class="btn btn-whatsapp btn-lg" id="sendToWhatsApp" href="#" target="_blank" rel="noopener">Send complete order to WhatsApp</a>
+              <p class="order-foot">Weekly meal prep orders: place at least 3 days before your first delivery day. One-time meal orders are available for same-day delivery.</p>
+              <p class="order-feedback" id="orderFeedback" aria-live="polite"></p>
+              <p class="field-error" id="weeklySelectionError" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-menu" id="menu">
+      <div class="container">
+        <h2 class="section-title">Menu <span class="kes">All prices KES</span></h2>
+        <p class="section-intro">Same categories as our full menu. Add items from this page to your order when you're ready.</p>
+
+        <div class="menu-category hover-lift" id="menu-sandwiches">
+          <h3 class="menu-cat-title">Sandwiches &amp; burgers</h3>
+          <ul class="menu-list">
+            <li><div class="menu-item"><strong>Braised Beef</strong> <span class="price">500</span></div><p class="menu-desc">Slow braised beef between hearty bread, with savoury Lytikka dipping sauce.</p></li>
+            <li><div class="menu-item"><strong>Buffalo Chicken</strong> <span class="price">480</span></div><p class="menu-desc">Grilled or fried chicken in spicy buffalo sauce, soft bread, lettuce, tomato, ranch.</p></li>
+            <li><div class="menu-item"><strong>Pulled Pork</strong> <span class="price">480</span></div><p class="menu-desc">Slow-cooked pulled pork, BBQ sauce, crispy coleslaw.</p></li>
+            <li><div class="menu-item"><strong>Classic Beef Burger</strong> <span class="price">520</span></div><p class="menu-desc">Beef patty, cheese, lettuce, tomato, pickles, house sauce, toasted bun.</p></li>
+            <li><div class="menu-item"><strong>Crispy Chicken Burger</strong> <span class="price">480</span></div><p class="menu-desc">Crispy chicken fillet, slaw, pickles, ranch, toasted bun.</p></li>
+          </ul>
+        </div>
+
+        <div class="menu-category hover-lift" id="menu-wings">
+          <h3 class="menu-cat-title">Wings &amp; drumsticks</h3>
+          <ul class="menu-list">
+            <li><div class="menu-item"><strong>Maple BBQ Wings</strong> <span class="price">400</span></div><p class="menu-desc">Marinated wings, rich BBQ with maple sweetness.</p></li>
+            <li><div class="menu-item"><strong>Korean Honey Butterfly Drumsticks</strong> <span class="price">450</span></div><p class="menu-desc">Crispy drumsticks, honey &amp; Korean spices.</p></li>
+          </ul>
+        </div>
+
+        <div class="menu-category hover-lift" id="menu-rice">
+          <h3 class="menu-cat-title">Rice bowls</h3>
+          <ul class="menu-list">
+            <li><div class="menu-item"><strong>Teriyaki Chicken</strong> <span class="price">500</span></div><p class="menu-desc">Chicken fillet, teriyaki, steamed rice, stir-fried vegetables.</p></li>
+          </ul>
+        </div>
+
+        <div class="menu-category hover-lift" id="menu-pasta">
+          <h3 class="menu-cat-title">Pasta</h3>
+          <ul class="menu-list">
+            <li><div class="menu-item"><strong>Chicken Tagliatelle Pasta</strong> <span class="price">550</span></div><p class="menu-desc">Creamy Alfredo, fettuccine-style pasta, marinated chicken cutlets.</p></li>
+          </ul>
+        </div>
+
+        <div class="menu-category hover-lift" id="menu-combos">
+          <h3 class="menu-cat-title">Chicken combos</h3>
+          <ul class="menu-list">
+            <li><div class="menu-item"><strong>Sunshine Grilled Chicken Salad</strong> <span class="price">350</span></div><p class="menu-desc">Grilled chicken, lettuce, tomatoes, onions, red bell pepper, avocado ranch dressing.</p></li>
+            <li><div class="menu-item"><strong>Fiesta Chicken Taco</strong> <span class="price">400</span></div><p class="menu-desc">Grilled chicken, bell peppers, cilantro, avocado ranch dressing.</p></li>
+          </ul>
+        </div>
+
+        <div class="menu-category hover-lift" id="menu-sides">
+          <h3 class="menu-cat-title">Accompaniments</h3>
+          <ul class="menu-list">
+            <li><div class="menu-item"><strong>Golden Bliss Fries</strong> <span class="price">150</span></div><p class="menu-desc">Crispy outside, fluffy inside, lightly seasoned.</p></li>
+          </ul>
+        </div>
+
+        <div class="menu-category hover-lift" id="menu-slushies">
+          <h3 class="menu-cat-title">Slushies</h3>
+          <ul class="menu-list">
+            <li><div class="menu-item"><strong>Strawberry Lemonade</strong> <span class="price">100</span></div></li>
+            <li><div class="menu-item"><strong>Lemon Mint Mojito</strong> <span class="price">100</span></div></li>
+          </ul>
+        </div>
+
+        <div class="menu-cta">
+          <a class="btn btn-primary btn-bounce" href="menu.html">Open full menu page</a>
+          <a class="btn btn-ghost" href="#order">Build your order</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ai" id="ai-helper">
+      <div class="container">
+        <h2 class="section-title">Menu helper</h2>
+        <p class="section-intro">Pick an occasion and what matters to you and we’ll suggest dishes from our menu. Always confirm on WhatsApp.</p>
+        <div class="ai-panel hover-lift">
+          <div class="ai-fields">
+            <label>Occasion
+              <select id="ai-occasion">
+                <option value="light">Light lunch</option>
+                <option value="comfort">Comfort / hearty</option>
+                <option value="spicy">Something spicy</option>
+                <option value="share">Sharing / party</option>
+                <option value="sweet">Sweet drink on the side</option>
+              </select>
+            </label>
+            <label>Budget feel
+              <select id="ai-budget">
+                <option value="any">Any</option>
+                <option value="under400">Under ~400 per main</option>
+                <option value="treat">Treat yourself (500+)</option>
+              </select>
+            </label>
+          </div>
+          <div class="ai-actions">
+            <button type="button" class="btn btn-primary" id="ai-suggest" data-exp-key="ai-suggest-cta">Suggest for me</button>
+            <button type="button" class="btn btn-ghost" id="ai-add-to-order" hidden>Add suggestions to order</button>
+            <a class="btn btn-whatsapp" id="ai-whatsapp" href="#" target="_blank" rel="noopener" hidden>Send suggestion to WhatsApp</a>
+          </div>
+          <div class="ai-output" id="ai-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-about" id="about">
+      <div class="container">
+        <h2 class="section-title">Meal prep first, chef quality always</h2>
+        <div class="about-grid">
+          <div class="about-card hover-lift">
+            <h3>Weekly meal prep</h3>
+            <p>Our core offering is chef-prepared weekly meals, structured plans, consistent portions, and flavours that hold up all week. Perfect when you want to eat well without cooking every day.</p>
+          </div>
+          <div class="about-card hover-lift">
+            <h3>Private chef meals</h3>
+            <p>Order one-off dishes too: teriyaki bowls, maple BBQ wings, sandwiches, burgers, and more — described with care so you know what you’re getting before you order.</p>
+          </div>
+          <div class="about-card hover-lift">
+            <h3>Easy ordering</h3>
+            <p>WhatsApp us with your choices, date, and pickup or delivery preference. We’ll confirm availability and total.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-how" id="how">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <ol class="steps">
+          <li class="step hover-lift"><span class="step-num">1</span> Message us on WhatsApp with items + quantity.</li>
+          <li class="step hover-lift"><span class="step-num">2</span> We confirm price (KES), time, and pickup/delivery if offered.</li>
+          <li class="step hover-lift"><span class="step-num">3</span> Enjoy our craft for memories you’ll savour.</li>
+        </ol>
+        <p class="section-intro">Prefer the website first. Build your order here then send the complete summary to WhatsApp.</p>
+        <a class="btn btn-primary btn-bounce" href="https://wa.me/254728455613?text=Hi%20LYTIKKA%20BISTRO%2C%20I%27d%20like%20to%20order%3A%20" target="_blank" rel="noopener">Start on WhatsApp</a>
+        <a class="btn btn-ghost" href="#order">Build on the website</a>
+      </div>
+    </section>
+<section class="section section-why">
+      <div class="container">
+        <h2 class="section-title">Why people trust LYTIKKA Bistro</h2>
+        <ul class="why-list">
+          <li class="hover-lift"><strong>Reliability</strong> <span class="muted">We confirm your order and keep you updated.</span></li>
+          <li class="hover-lift"><strong>Dependability</strong> <span class="muted">Consistent portions, flavour, and packaging.</span></li>
+          <li class="hover-lift"><strong>Convenience</strong> <span class="muted">One meal orders or weekly prep on your schedule.</span></li>
+          <li class="hover-lift"><strong>Honesty</strong> <span class="muted">Clear pricing and simple communication.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq">
+      <div class="container">
+        <h2 class="section-title">FAQ</h2>
+        <div class="faq-item hover-lift"><h3 class="faq-question">How do I order?</h3><p>Message <strong>0728 455 613</strong> on WhatsApp with dish names, quantities, and when you need them. We’ll confirm.</p></div>
+        <div class="faq-item hover-lift"><h3 class="faq-question">Do you deliver?</h3><p>Ask on WhatsApp and we’ll confirm what’s available for your area and timing.</p></div>
+        <div class="faq-item hover-lift"><h3 class="faq-question">Can I change the menu helper suggestions?</h3><p>Yes. The helper is a starting point. Final order is always confirmed on WhatsApp.</p></div>
+        <div class="faq-item hover-lift"><h3 class="faq-question">Do you offer discounts?</h3><p>Yes. 10% off for first-time customers. Mention it when you place your order on WhatsApp.</p></div>
+      </div>
+    </section>
+
+    <section class="section section-testimonials" id="reviews">
+      <div class="container">
+        <h2 class="section-title">What customers say</h2>
+        <div class="testimonials-grid">
+          <article class="testimonial-card hover-lift">
+            <p>"The weekly prep saved us so much time. Flavor and portions stayed consistent all week."</p>
+            <span>- Achieng, Kilimani</span>
+          </article>
+          <article class="testimonial-card hover-lift">
+            <p>"The order summary to WhatsApp is easy. Confirmation was fast and clear."</p>
+            <span>- Kamau, Westlands</span>
+          </article>
+          <article class="testimonial-card hover-lift">
+            <p>"Kids loved the tacos, and the menu helper gave us perfect options for budget and taste."</p>
+            <span>- Wanjiru, Nairobi CBD</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="contact">
+      <div class="container contact-box hover-lift">
+        <h2 class="section-title">Enquiries &amp; orders</h2>
+        <p>WhatsApp is the fastest way to reach us.</p>
+        <a class="btn btn-primary btn-bounce btn-lg" href="https://wa.me/254728455613?text=Hi%20LYTIKKA%20BISTRO%21%20" target="_blank" rel="noopener">Chat on WhatsApp — 0728 455 613</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><span class="brand-lockup-part">LYTIKKA</span><span class="brand-lockup-part">BISTRO</span></span>
+      <span class="footer-tag">Crafting memories to savour</span>
+    </div>
+  </footer>
+
+  <a class="whatsapp-fab" href="https://wa.me/254728455613?text=Hi%20LYTIKKA%20BISTRO%21%20" target="_blank" rel="noopener" aria-label="WhatsApp LYTIKKA Bistro">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="app.js?v=23" defer></script>
+</body>
+</html>

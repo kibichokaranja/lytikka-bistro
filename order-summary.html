@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LYTIKKA BISTRO | Order summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=27" />
+  <style>
+    .summary-page { padding: 5rem var(--page-gutter) 3rem; max-width: 720px; margin: 0 auto; }
+    .summary-card {
+      background: rgba(10, 22, 40, 0.65);
+      border: 1px solid rgba(94, 184, 232, 0.2);
+      border-radius: calc(var(--radius) + 4px);
+      padding: 1.5rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .summary-card h2 { margin: 0 0 0.75rem; font-family: var(--font-display); color: var(--gold); font-size: 1.15rem; }
+    .summary-row { display: grid; gap: 0.2rem; margin-bottom: 0.55rem; font-size: 0.95rem; }
+    .summary-row strong { color: var(--gold-glow); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .summary-item {
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(94, 184, 232, 0.12);
+      margin-bottom: 0.5rem;
+      font-size: 0.92rem;
+    }
+    .summary-item:last-child { margin-bottom: 0; }
+    .summary-total { font-size: 1.15rem; color: var(--gold-glow); font-weight: 700; margin-top: 0.5rem; }
+    .summary-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+    .summary-error { color: #ffb0a4; }
+    @media print {
+      .summary-actions, .site-header, .whatsapp-fab { display: none !important; }
+      .summary-page { padding-top: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="index.html" class="logo-word" aria-label="LYTIKKA Bistro home"><span class="brand-lockup-part">LYTIKKA</span><span class="brand-lockup-part">BISTRO</span></a>
+      <nav class="nav-main" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="summary-page">
+    <div id="summaryRoot"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><span class="brand-lockup-part">LYTIKKA</span><span class="brand-lockup-part">BISTRO</span></span>
+      <span class="footer-tag">Order summary</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var MEAL_PREP_PACKAGE_KES = 4000;
+      var FIXED_PLAN_DAILY_KES = MEAL_PREP_PACKAGE_KES / 7;
+      var weeklyCustomDays = [
+        { key: "mon", label: "Monday" },
+        { key: "tue", label: "Tuesday" },
+        { key: "wed", label: "Wednesday" },
+        { key: "thu", label: "Thursday" },
+        { key: "fri", label: "Friday" },
+        { key: "sat", label: "Saturday" },
+        { key: "sun", label: "Sunday" }
+      ];
+      var fixedWeeklyMenu = {
+        mon: { breakfast: "Sweet potato + eggs", lunch: "Beef stew + mash", dinner: "Teriyaki rice bowl" },
+        tue: { breakfast: "Omelette muffins", lunch: "Grilled pork + ugali", dinner: "Lentil curry + rice" },
+        wed: { breakfast: "Coconut oats", lunch: "Chicken Alfredo", dinner: "Maple BBQ wings" },
+        thu: { breakfast: "Nduma + eggs", lunch: "Lentil curry + rice", dinner: "Nyama choma + sukuma" },
+        fri: { breakfast: "Chapati chicken roll", lunch: "Nyama choma + kachumbari", dinner: "Garlic beef + chapati" },
+        sat: { breakfast: "Mandazi + chai", lunch: "Bacon egg fried rice", dinner: "Korean honey drumsticks" },
+        sun: { breakfast: "Millet porridge", lunch: "Teriyaki rice bowl", dinner: "Creamy pasta bake" }
+      };
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatKes(n) {
+        try { return "KES " + Number(n).toFixed(0); } catch (e) { return "KES " + n; }
+      }
+
+      function decodePayload() {
+        var raw = (window.location.hash || "").replace(/^#/, "");
+        if (!raw) return null;
+        var b64 = raw.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        try {
+          var json = decodeURIComponent(escape(window.atob(b64)));
+          return JSON.parse(json);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function isFullWeekDaySelection(dayLabels) {
+        if (!Array.isArray(dayLabels) || dayLabels.length !== 7) return false;
+        var seen = {};
+        for (var i = 0; i < dayLabels.length; i++) seen[dayLabels[i]] = true;
+        for (var j = 0; j < weeklyCustomDays.length; j++) {
+          if (!seen[weeklyCustomDays[j].label]) return false;
+        }
+        return true;
+      }
+
+      function renderLineItems(cart) {
+        if (!Array.isArray(cart) || cart.length === 0) {
+          return "<p class=\"order-hint\">No line items.</p>";
+        }
+        var html = "";
+        cart.forEach(function (c) {
+          if (c.type === "weekly") {
+            html += "<div class=\"summary-item\"><strong>Weekly line</strong><br>" + escapeHtml(c.day) + " — " + escapeHtml(c.item) + " ×" + escapeHtml(String(c.qty)) + "<br><span class=\"muted\">" + escapeHtml(c.meal || "") + "</span></div>";
+          } else if (c.type === "mealprep-full") {
+            html += "<div class=\"summary-item\"><strong>Full 7-day plan</strong><br>×" + escapeHtml(String(c.qty)) + " @ " + escapeHtml(formatKes(MEAL_PREP_PACKAGE_KES)) + "</div>";
+          } else if (c.type === "mealprep-fixed-days") {
+            var days = Array.isArray(c.days) ? c.days : [];
+            html += "<div class=\"summary-item\"><strong>Fixed weekly</strong><br>Portions ×" + escapeHtml(String(c.qty || 1)) + "<br>Days: " + escapeHtml(days.join(", ") || "—") + "</div>";
+            if (isFullWeekDaySelection(days)) {
+              html += "<div class=\"summary-item muted\">Standard breakfast / lunch / dinner for all 7 days (see fixed menu on order page).</div>";
+            } else {
+              days.forEach(function (dayLabel) {
+                var dayKey = weeklyCustomDays.find(function (d) { return d.label === dayLabel; });
+                var menu = dayKey ? fixedWeeklyMenu[dayKey.key] : null;
+                if (!menu) return;
+                html += "<div class=\"summary-item\"><strong>" + escapeHtml(dayLabel) + "</strong><br>Breakfast — " + escapeHtml(menu.breakfast) + "<br>Lunch — " + escapeHtml(menu.lunch) + "<br>Dinner — " + escapeHtml(menu.dinner) + "</div>";
+              });
+            }
+          } else if (c.type === "mealprep-day") {
+            html += "<div class=\"summary-item\"><strong>" + escapeHtml(c.item || "") + "</strong> ×" + escapeHtml(String(c.qty)) + "<br>" + escapeHtml(c.meal || "") + (c.calories ? "<br>~" + escapeHtml(String(c.calories)) + " kcal" : "") + "</div>";
+          } else if (c.type === "mealprep-custom-day") {
+            var meals = Array.isArray(c.meals) ? c.meals.join(" · ") : "";
+            html += "<div class=\"summary-item\"><strong>" + escapeHtml(c.day || "Day") + "</strong> (×" + escapeHtml(String(c.qty)) + " per meal)<br>" + escapeHtml(meals) + "</div>";
+          } else {
+            html += "<div class=\"summary-item\"><strong>" + escapeHtml(c.item || "Item") + "</strong> ×" + escapeHtml(String(c.qty)) + "</div>";
+          }
+        });
+        return html;
+      }
+
+      var root = document.getElementById("summaryRoot");
+      var data = decodePayload();
+
+      if (!data || !data.v) {
+        root.innerHTML =
+          "<div class=\"summary-card\"><h2>Nothing to show</h2><p class=\"summary-error\">Open this page from the link in your WhatsApp order message, or place a new order on the website.</p><p><a class=\"btn btn-primary\" href=\"index.html#order\">Build an order</a></p></div>";
+        return;
+      }
+
+      var typeLabel = data.orderType === "weekly" ? "Weekly meal prep" : "One meal";
+      var html = "";
+      html += "<div class=\"summary-card\"><h2>Customer</h2>";
+      if (data.name) html += "<div class=\"summary-row\"><strong>Name</strong><span>" + escapeHtml(data.name) + "</span></div>";
+      html += "<div class=\"summary-row\"><strong>Order type</strong><span>" + escapeHtml(typeLabel) + "</span></div>";
+      if (data.orderType === "weekly" && data.start) {
+        html += "<div class=\"summary-row\"><strong>Start date</strong><span>" + escapeHtml(data.start) + "</span></div>";
+      }
+      if (data.orderType !== "weekly") {
+        html += "<div class=\"summary-row\"><strong>Delivery</strong><span>Same day — ETA confirmed by chef &amp; dispatch</span></div>";
+      }
+      if (data.area) html += "<div class=\"summary-row\"><strong>Area</strong><span>" + escapeHtml(data.area) + "</span></div>";
+      html += "</div>";
+
+      html += "<div class=\"summary-card\"><h2>Items</h2>" + renderLineItems(data.cart) + "</div>";
+
+      if (data.estimatedTotalKes > 0) {
+        html += "<div class=\"summary-card\"><h2>Estimate</h2><p class=\"summary-total\">" + escapeHtml(formatKes(data.estimatedTotalKes)) + "</p><p class=\"order-hint muted\">Final total confirmed on WhatsApp.</p></div>";
+      }
+
+      if (data.notes) {
+        html += "<div class=\"summary-card\"><h2>Your notes</h2><p>" + escapeHtml(data.notes).replace(/\n/g, "<br>") + "</p></div>";
+      }
+
+      html += "<div class=\"summary-actions\">";
+      html += "<button type=\"button\" class=\"btn btn-primary\" onclick=\"window.print()\">Print / Save as PDF</button>";
+      html += "<a class=\"btn btn-ghost\" href=\"index.html#order\">Back to order</a>";
+      html += "</div>";
+
+      root.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
