@@ -1355,6 +1355,12 @@ a:hover { color: var(--gold-glow); }
   font-style: italic;
   letter-spacing: 0.01em;
 }
+
+.footer-legal {
+  font-size: 0.82rem;
+  color: rgba(244, 240, 232, 0.68);
+  letter-spacing: 0.02em;
+}
 @media (max-width: 700px) {
   .site-footer { text-align: center; }
   .footer-inner { align-items: center; }
